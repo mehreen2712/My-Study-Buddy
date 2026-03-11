@@ -22,7 +22,7 @@ export interface ChatMessage {
 
 export const chatWithStudyBuddy = async (history: ChatMessage[], message: string) => {
   const chat = ai.chats.create({
-    model: "gemini-3-flash-preview",
+    model: "gemini-flash-latest",
     config: {
       systemInstruction: STUDY_BUDDY_SYSTEM_INSTRUCTION,
     },
@@ -35,7 +35,7 @@ export const chatWithStudyBuddy = async (history: ChatMessage[], message: string
 
 export const generateQuiz = async (topic: string) => {
   const response = await ai.models.generateContent({
-    model: "gemini-3-flash-preview",
+    model: "gemini-flash-latest",
     contents: `Generate a 5-question multiple choice quiz about: ${topic}. Return the quiz in a structured JSON format.`,
     config: {
       responseMimeType: "application/json",
